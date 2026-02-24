@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Hello HomePageController!
+{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    </style>
+
+    <div class="example-wrapper">
+        {% if app.user %}
+            <h1>Hello {{ app.user.email }}! ✅</h1>
+            <button><a href="/logout">Déconnexion</a></button>
+        {% else %}
+            <h1>Hello ..!</h1>
+            <button><a href="/login">Connexion</a></button>
+        {% endif %}
+
+        This friendly message is coming from:
+        <ul>
+            <li>Your controller at <code>C:/wamp64/www/symfony-test/src/Controller/HomePageController.php</code></li>
+            <li>Your template at <code>C:/wamp64/www/symfony-test/templates/home_page/index.html.twig</code></li>
+        </ul>
+
+        <ul>
+            {% for nom in lesNoms %}
+                <li> {{nom|upper}} </li>
+            {% endfor %}
+
+            {% if age > 18 %}
+                <span>Vous êtes majeur</span>
+            {% else %}
+                <span>Vous êtes mineur</span>
+            {% endif %}
+        </ul>
+    </div>
+{% endblock %}
